@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Replaced by `flutter build web --base-href` (e.g. /Manager/ on GitHub Pages). -->
+  <base href="/ManagerWH/">
+
+  <meta charset="UTF-8">
+  <!-- The app has no server: it may only load its own files (plus Google fallback
+       fonts) and can never send data to any other site. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://fonts.gstatic.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Agenda, riders y cobros del grupo Wilson Hermosa.">
+  <meta name="theme-color" content="#071723">
+
+  <!-- iOS: installable from Safari > Share > Add to Home Screen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="WH Manager">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Wilson Hermosa Manager</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #071723; }
+    #wh-splash {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 22px;
+      background: #071723; color: #F3E6D0;
+      font: 500 15px -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .3s ease;
+    }
+    #wh-splash img { width: 112px; height: 112px; border-radius: 24px; }
+    #wh-splash .bar {
+      width: 140px; height: 3px; border-radius: 3px; overflow: hidden;
+      background: rgba(191, 112, 64, .25);
+    }
+    #wh-splash .bar::after {
+      content: ""; display: block; width: 40%; height: 100%;
+      background: #BF7040; animation: wh-load 1.1s ease-in-out infinite;
+    }
+    @keyframes wh-load { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+  </style>
+</head>
+<body>
+  <div id="wh-splash">
+    <img src="icons/Icon-192.png" alt="">
+    <div>Wilson Hermosa Manager</div>
+    <div class="bar"></div>
+  </div>
+  <script src="pwa.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
